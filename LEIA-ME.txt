@@ -1,0 +1,26 @@
+COMO COLOCAR NO AR
+
+1) LOGIN (Supabase, tem plano grátis)
+- Crie um projeto em supabase.com.
+- Em SQL Editor, rode:
+
+create table public.user_data (
+  user_id uuid primary key references auth.users on delete cascade,
+  data jsonb not null,
+  updated_at timestamptz default now()
+);
+alter table public.user_data enable row level security;
+create policy "somente o dono" on public.user_data for all
+  to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+- Copie a URL do projeto e a chave anon (ou publishable) para SUPABASE_URL e SUPABASE_KEY no index.html.
+
+2) PUBLICAR
+- Envie a pasta inteira para Netlify (app.netlify.com/drop), Vercel ou GitHub Pages.
+- No Supabase, em Authentication > URL Configuration, coloque o endereço do site em Site URL.
+
+3) INSTALAR COMO APP
+- Android (Chrome): menu > Instalar app / Adicionar à tela inicial.
+- iPhone (Safari): Compartilhar > Adicionar à Tela de Início.
+
+Seus dados atuais ficam no navegador do endereço antigo. Use a opção de exportar backup antes de mudar.
